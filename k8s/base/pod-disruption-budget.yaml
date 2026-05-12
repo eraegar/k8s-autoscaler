@@ -1,0 +1,13 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: web
+  namespace: k8s-autoscaler
+  labels:
+    app.kubernetes.io/name: web
+    app.kubernetes.io/part-of: k8s-autoscaler
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: web

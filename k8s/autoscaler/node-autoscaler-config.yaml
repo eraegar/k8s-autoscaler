@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: node-autoscaler-config
+  namespace: k8s-autoscaler
+  labels:
+    app.kubernetes.io/name: node-autoscaler
+    app.kubernetes.io/part-of: k8s-autoscaler
+data:
+  minNodes: "2"
+  maxNodes: "4"
+  scanIntervalSeconds: "20"
+  scaleUpCooldownSeconds: "90"
+  scaleDownCooldownSeconds: "300"
+  emptyNodeGraceSeconds: "300"
